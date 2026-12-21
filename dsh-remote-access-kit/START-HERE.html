@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 手机远程访问配置包 · 使用说明</title>
+<style>
+  :root {
+    --navy: #102a43; --blue: #17639b; --sky: #e9f4fc; --ink: #1d2a36;
+    --muted: #5b6c7d; --rule: #d8e4ee; --soft: #f5f9fc; --warn: #9a5b00; --warn-bg: #fff7e6;
+    --good: #146c43; --good-bg: #eaf7f0; --bad: #a61b2b; --bad-bg: #fff0f1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif; color: var(--ink); background: #eef2f6; font-size: 15px; line-height: 1.72; }
+  .sheet { max-width: 980px; margin: 26px auto 50px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 8px 30px rgba(16,42,67,.08); overflow: hidden; }
+  header { background: linear-gradient(122deg, #0b2137 0%, #103a5e 58%, #17639b 100%); color: #fff; padding: 34px 48px 30px; }
+  .kicker { font-size: 12px; letter-spacing: 2.4px; color: #9ed4f5; font-weight: 600; margin-bottom: 8px; }
+  h1 { margin: 0 0 8px; font-size: 31px; letter-spacing: 1px; line-height: 1.35; }
+  header p { margin: 0; font-size: 14.5px; color: #d4e8f6; }
+  header .badge { display: inline-block; margin-top: 16px; padding: 5px 13px; border: 1px solid rgba(188,225,249,.5); border-radius: 3px; font-size: 12.5px; color: #bfe4fa; background: rgba(255,255,255,.06); }
+  main { padding: 30px 48px 40px; }
+  h2 { font-size: 21px; margin: 34px 0 14px; padding: 0 0 7px; border-bottom: 2px solid var(--sky); color: var(--navy); }
+  h2 .n { display: inline-block; min-width: 30px; height: 30px; line-height: 30px; text-align: center; color: #fff; background: var(--blue); border-radius: 4px; font-size: 16px; margin-right: 9px; vertical-align: 2px; }
+  h3 { font-size: 16.5px; margin: 22px 0 8px; color: var(--navy); }
+  p { margin: 8px 0; }
+  ul, ol { margin: 7px 0 12px; padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #0e2e4e; }
+  code { font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; font-size: .93em; background: #eef4f9; border-radius: 3px; padding: 1px 5px; color: #174b76; word-break: break-all; }
+  pre { background: #0e2235; color: #dbeeff; border-radius: 6px; padding: 17px 20px; overflow: auto; font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; line-height: 1.65; margin: 10px 0 15px; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .lead { font-size: 17px; }
+  .callout { border-left: 4px solid var(--blue); background: var(--soft); padding: 12px 18px; border-radius: 0 5px 5px 0; margin: 14px 0; }
+  .callout.warn { border-color: #e0a53a; background: var(--warn-bg); color: #614400; }
+  .callout.good { border-color: #2a9d68; background: var(--good-bg); color: #155c3c; }
+  .flow { background: #f0f7fc; border: 1px solid #c9e0f0; border-radius: 6px; padding: 15px 17px; text-align: center; font-family: Consolas, "Microsoft YaHei UI", monospace; font-size: 13.5px; line-height: 1.9; color: #15466d; margin: 12px 0 20px; }
+  .flow b { color: #0e3454; }
+  .steps { display: grid; gap: 11px; margin-top: 12px; }
+  .step { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; border: 1px solid var(--rule); border-radius: 6px; padding: 13px 16px 12px; background: #fff; }
+  .step .num { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; text-align: center; line-height: 34px; margin-top: 1px; }
+  .step .t { font-size: 16px; font-weight: 700; color: var(--navy); margin: 0 0 2px; }
+  .step p { margin: 0; color: #34475a; }
+  .step .small { font-size: 13.3px; color: var(--muted); margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #eef5fb; color: #143b5d; font-weight: 700; }
+  tr:nth-child(even) td { background: #fbfdff; }
+  .tree { font-family: Consolas, "Microsoft YaHei UI", monospace; font-size: 13.2px; background: #f8fafc; border: 1px solid var(--rule); border-radius: 5px; padding: 13px 18px; line-height: 1.75; }
+  .small { font-size: 13px; color: var(--muted); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 12px; font-weight: 700; background: #e6f1f9; color: #17507c; margin-right: 5px; }
+  footer { border-top: 1px solid var(--rule); padding: 15px 48px 20px; color: #6d7f90; font-size: 12px; background: #fafcfe; }
+  a { color: #17639b; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; font-size: 9.4pt; line-height: 1.58; }
+    .sheet { max-width: none; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+    header { padding: 19px 28px 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header .kicker { font-size: 8pt; margin-bottom: 4px; }
+    h1 { font-size: 25pt; margin-bottom: 3px; }
+    header p { font-size: 10.2pt; }
+    header .badge { margin-top: 8px; font-size: 8pt; padding: 2px 9px; }
+    main { padding: 14px 28px 18px; }
+    h2 { font-size: 15.5pt; margin: 17px 0 8px; padding-bottom: 4px; break-after: avoid; }
+    h2 .n { min-width: 23px; height: 23px; line-height: 23px; font-size: 11.5pt; margin-right: 6px; vertical-align: 1px; }
+    h3 { font-size: 11.5pt; margin: 12px 0 4px; break-after: avoid; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 3px 0 7px; padding-left: 21px; }
+    li { margin: 2px 0; }
+    code { font-size: .92em; }
+    pre { padding: 9px 13px; font-size: 8.4pt; line-height: 1.48; margin: 6px 0 9px; white-space: pre-wrap; break-inside: avoid; }
+    .lead { font-size: 11pt; }
+    .callout { padding: 7px 13px; margin: 8px 0; break-inside: avoid; }
+    .flow { padding: 8px 12px; margin: 8px 0 12px; font-size: 8.8pt; line-height: 1.65; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .steps { gap: 7px; margin-top: 8px; }
+    .step { padding: 7px 12px; gap: 9px; grid-template-columns: 30px 1fr; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .step .num { width: 26px; height: 26px; line-height: 26px; font-size: 11.5pt; }
+    .step .t { font-size: 11.2pt; }
+    .step .small { font-size: 8.3pt; }
+    table { font-size: 8.6pt; margin: 6px 0 9px; }
+    th, td { padding: 4px 6px; }
+    .tree { font-size: 8.4pt; line-height: 1.55; padding: 7px 12px; break-inside: avoid; }
+    .small { font-size: 8.3pt; }
+    .pagebreak { break-before: auto; }
+    .step, .callout, pre, table, .tree { break-inside: avoid; }
+    footer { padding: 9px 28px 13px; font-size: 8pt; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <div class="kicker">DSH DESKTOP · 配置说明与工具包</div>
+  <h1>DSH 手机远程访问配置包</h1>
+  <p>给另一台 Windows 电脑的接手人：照着做，把手机变成这台电脑上 DSH 的远程遥控器。</p>
+  <span class="badge">实测环境：DSH Desktop 0.3.0-rc.3 · @linxin666/dsh-remote-web-ui 0.4.22</span>
+</header>
+<main>
+
+<div class="callout">
+<strong>这个包是干什么的？</strong> 电脑上安装的 <code>@linxin666/dsh-remote-web-ui</code> 插件可以让手机浏览器打开一个固定网址，看到并操作<strong>电脑上正在运行的那一份 DSH</strong>。手机不需要和电脑连同一个 Wi‑Fi；电脑需要开机不睡眠、DSH 保持运行。本包负责自动完成插件安装后的那几项远程配置，并教你如何首次配对、保存书签、验证和排错。
+</div>
+
+<div class="flow">
+  手机浏览器 &nbsp;→&nbsp; <b>https://&lt;这台电脑的ID&gt;.dsh-market.com/</b><br>
+  &nbsp;→&nbsp; dsh-market 固定中继桥接 &nbsp;→&nbsp; 电脑本机 DSH（127.0.0.1 的端口）
+</div>
+
+<h2><span class="n">1</span>先看结论：一共 4 步</h2>
+<div class="steps">
+  <div class="step"><div class="num">1</div><div><div class="t">解压 + 打开 DSH，确认插件在运行</div><p>把整个压缩包解压到普通文件夹（不要在压缩包窗口里直接点）。打开 DSH Desktop，确认侧栏 <b>插件 → 已安装 → 远程访问</b> 是开启且“运行中”。</p></div></div>
+  <div class="step"><div class="num">2</div><div><div class="t">双击「一键配置.cmd」</div><p>脚本自动读取<strong>这台电脑自己的</strong>固定中继域名，先备份配置，再把远程访问设置写好。看到 <b>“配置写入完成！”</b> 即可。<div class="small">全自动，不需要管理员权限；包内所有脚本都是明文可查看的。</div></p></div></div>
+  <div class="step"><div class="num">3</div><div><div class="t">重启 DSH → 双击「验证配置.cmd」</div><p>完全退出并重新打开 DSH Desktop，再运行验证。看到 <b>“验证通过！公网入口正常”</b>（HTTP 200）才去扫码；如果出现 403 / forbidden 先看最后的排错表。</p></div></div>
+  <div class="step"><div class="num">4</div><div><div class="t">手机扫码一次 → 保存根网址书签</div><p>点 DSH 窗口左下角 <b>手机图标</b>，用手机流量扫当前二维码。进入 DSH 后，把脚本显示的<b>根网址</b>（<code>https://&lt;ID&gt;.dsh-market.com/</code>）添加到手机书签或主屏幕。</p></div></div>
+</div>
+
+<h2 class="pagebreak"><span class="n">2</span>详细操作说明</h2>
+
+<h3>准备条件</h3>
+<ul>
+  <li>Windows 10/11 电脑，装有 <strong>DSH Desktop</strong>，并且正常打开过。</li>
+  <li>已安装并启用插件 <code>@linxin666/dsh-remote-web-ui</code>。如果刚安装/启用过，先完整重启过一次 DSH。</li>
+  <li>电脑能上网；手机用流量或任意 Wi‑Fi 都行（不需要和电脑同一个网络）。</li>
+  <li><strong>电脑要开机、不睡眠，DSH Desktop 要一直运行。</strong>显示器关闭没关系。</li>
+</ul>
+
+<h3>第 1 步：解压并运行一键配置</h3>
+<ol>
+  <li>把压缩包整个解压到桌面、文档等普通文件夹。</li>
+  <li>打开 DSH Desktop，在侧栏进入 <b>插件 → 已安装</b>，确认 <b>远程访问</b> 是“运行中”。刚加载插件时等 5～10 秒，让它连上固定中继。</li>
+  <li>双击 <code>一键配置.cmd</code>。窗口里会看到：</li>
+</ol>
+<pre><code>本机固定域名 : https://你的ID.dsh-market.com
+已备份原配置 : ...\.dsh\backups\remote-access-kit\cordis.patch.时间.bak
+已写入配置   : ...\.dsh\profiles\desktop\cordis.patch.yml
+
+配置写入完成！
+  手机固定网址 : https://你的ID.dsh-market.com/</code></pre>
+<p>脚本还会在配置包目录生成 <code>配置结果.txt</code>，里面写着你的固定网址、备份位置和下一步。以后忘了网址可以打开它看。</p>
+
+<div class="callout warn"><strong>关于安全提示：</strong>如果 Windows 提示“已保护你的电脑 / SmartScreen”，点“更多信息 → 仍要运行”。脚本不需要管理员权限，只改当前用户的 <code>.dsh</code> 配置；你可以先用记事本查看 <code>scripts\configure.ps1</code>。</div>
+
+<h3>第 2 步：重启 DSH 并验证</h3>
+<ol>
+  <li><strong>完全退出 DSH Desktop</strong>（包括托盘图标，如有），再重新打开。等待几秒让插件启动。</li>
+  <li>双击 <code>验证配置.cmd</code>。正常会看到：</li>
+</ol>
+<pre><code>[OK] connection.trustedHosts 已包含 你的ID.dsh-market.com
+[OK] 公网返回 HTTP 200：{"ok":true,...}
+验证通过！公网入口正常。</code></pre>
+<p>看到“验证通过”说明：远程插件已经能通过公网地址连到这台电脑。如果显示 <code>[失败] ... 403</code>，先确认已经完全重启 DSH；仍失败就重新运行一次一键配置并重启。</p>
+
+<h3>第 3 步：手机首次配对</h3>
+<ol>
+  <li>在 DSH 窗口左下角点击 <strong>手机图标</strong>（提示为“远程访问”）。正常时应出现二维码，而不是黄色的“仅在 127.0.0.1”警告。如果仍看到黄色警告：说明配置还没生效——回到第 2 步。</li>
+  <li>手机关掉对电脑 Wi‑Fi 的依赖（用 4G/5G 或任意 Wi‑Fi），用手机相机/系统浏览器扫二维码。首次配对链接只约 10 分钟有效；过期或刷新二维码会让旧码失效，请扫<strong>当前</strong>这张。</li>
+  <li>手机进入的界面就是电脑上的同一份 DSH（首次进入要选择工作区）。在电脑或手机上发消息、改文件、跑任务，两边看到的是同一批会话。</li>
+  <li>在手机浏览器菜单里选择“添加书签”或“添加到主屏幕/桌面”，保存<strong>根网址</strong>（后面没有 <code>/pair-accept?...</code>）：</li>
+</ol>
+<pre><code>https://你的ID.dsh-market.com/</code></pre>
+
+<h3>第 4 步：以后日常使用</h3>
+<ul>
+  <li>直接点手机书签里的根网址，自动进入 DSH，<strong>不需要再扫码</strong>。</li>
+  <li>电脑或 DSH 重启：固定域名不变，等几秒中继重新连上后刷新手机页面即可。</li>
+  <li>如果刚重启完浏览器提示离线/打不开，等 10 秒再刷新。</li>
+</ul>
+
+<h2><span class="n">3</span>配置了哪些东西</h2>
+<p>实际修改的是当前用户的 DSH profile 补丁：<code>C:\Users\&lt;用户名&gt;\.dsh\profiles\desktop\cordis.patch.yml</code>。脚本会写入/更新这两块（<code>&lt;ID&gt;</code> 是这台电脑自己的 ID）：</p>
+<pre><code>- id: remote-web-ui
+  disabled: false
+  config:
+    autoTunnel: false
+    relay: true
+    publicBaseUrl: https://&lt;ID&gt;.dsh-market.com
+    idleExpireMs: 31536000000
+
+- id: connection
+  name: "@deepseek-ai/dsh-client-connection"
+  config:
+    trustedHosts:
+      - &lt;ID&gt;.dsh-market.com</code></pre>
+<table>
+<tr><th style="width:31%">配置项</th><th>作用</th></tr>
+<tr><td><code>autoTunnel: false</code></td><td>关闭插件自动申请的 Cloudflare 临时隧道（本机实测它会返回 429 限流，而且域名每次变）。</td></tr>
+<tr><td><code>relay: true</code></td><td>使用插件自带的“固定域名中继”（插件默认是开启的）。</td></tr>
+<tr><td><code>publicBaseUrl</code></td><td>告诉插件对外的固定公网地址，用来生成手机可访问的链接。</td></tr>
+<tr><td><code>idleExpireMs: 31536000000</code></td><td>空闲过期从默认 30 天改为 <strong>365 天</strong>（毫秒）。</td></tr>
+<tr><td><code>connection.trustedHosts</code></td><td><strong>关键：</strong>让 DSH 接受这个公网域名的请求。少了它手机会看到纯文本 <code>forbidden</code>（403）。</td></tr>
+</table>
+
+<h3>固定域名从哪来？会不会跟别人一样？</h3>
+<p>每台电脑（准确说每个 DSH profile）的插件会自动生成一个 16 位 ID。可以查看：</p>
+<ul>
+  <li><code>C:\Users\&lt;用户名&gt;\.dsh\remote-web-ui-relay-bridge.json</code> 里的 <code>hostname</code></li>
+  <li>或 <code>C:\Users\&lt;用户名&gt;\.dsh\remote-web-ui-registry\desktop.json</code> 里的 <code>id</code></li>
+</ul>
+<p><strong>不能照抄别人的固定域名</strong>（比如当前那台电脑的），否则手机连到的是别人的电脑。也不要泄露 registry 文件里的 <code>secret</code>。<code>一键配置.cmd</code> 会自动读这台电脑自己的域名，不需要手填。</p>
+
+<h2 class="pagebreak"><span class="n">4</span>有效期、退出与重新配对</h2>
+<ul>
+  <li><strong>配对二维码 / 首次链接：</strong>约 10 分钟有效，只用于第一次把这台手机加入可访问设备；过期就在电脑上刷新二维码。</li>
+  <li><strong>配对成功后的登录：</strong>手机浏览器保存 <code>dsh_pair</code> Cookie，默认 <strong>1 年有效</strong>；本包已经把插件服务端的“空闲过期”也改为 365 天。</li>
+  <li>正常使用中，重启 DSH、重启电脑、重启浏览器都不用重新扫码。</li>
+  <li>需要重新扫码的情况：清除浏览器站点数据/缓存、用无痕模式、换浏览器/换手机、在电脑插件里取消/撤销设备，或满一年 Cookie 到期。重新到电脑上点手机图标扫新码即可。</li>
+  <li>不用时可在电脑插件“远程访问”面板里停止远程访问或取消配对。</li>
+</ul>
+
+<h2><span class="n">5</span>常见问题排查</h2>
+<table>
+<tr><th style="width:30%">现象</th><th>原因与解决</th></tr>
+<tr><td>手机显示纯文本 <code>forbidden</code>（403）</td><td>DSH 的 <code>connection.trustedHosts</code> 没包含这个域名，或修改后还没重启。重新运行 <code>一键配置.cmd</code> → 完全退出并重开 DSH → <code>验证配置.cmd</code> 返回 200 再扫码。</td></tr>
+<tr><td>手机扫码显示链接无效 / 过期</td><td>扫了旧二维码或旧链接；每次刷新二维码/重新生成链接都会让旧码失效。在电脑上重新点手机图标，扫当前这一张。</td></tr>
+<tr><td>点手机图标出现黄色警告“当前服务仅绑定在 127.0.0.1…”</td><td>插件没读到有效的 <code>publicBaseUrl</code>，或自动公网隧道失败。确认一键配置已运行且 DSH 已重启；先让验证脚本通过再看二维码。</td></tr>
+<tr><td>网页显示实例离线 / 打不开</td><td>电脑关机、睡眠或 DSH 退出了。唤醒电脑、重新启动 DSH，等几秒后刷新手机页面（固定网址不变）。</td></tr>
+<tr><td>验证脚本请求失败 / 超时</td><td>电脑没联网或 DSH 没启动；确认 DSH 正常运行且插件“运行中”。</td></tr>
+<tr><td>以前能用，后来又要扫码</td><td>浏览器清除了 Cookie、换了浏览器，或超过 1 年。重新在电脑上扫码一次，再保存根网址书签。</td></tr>
+<tr><td>脚本说找不到 profile</td><td>DSH 数据目录不在默认的 <code>%USERPROFILE%\.dsh</code>。按“手动配置”改实际 profile，或设置 <code>DSH_HOME</code> 后重试。</td></tr>
+</table>
+
+<h2><span class="n">6</span>手动配置（脚本不能用时）</h2>
+<ol>
+  <li>确认插件正在运行，读取本机固定域名（见“固定域名从哪来”）。</li>
+  <li>备份 <code>%USERPROFILE%\.dsh\profiles\desktop\cordis.patch.yml</code>。</li>
+  <li>把 <code>templates\cordis.patch.example.yml</code> 里的两个配置块追加到文件末尾，把每个 <code>&lt;ID&gt;</code> 换成本机 ID。</li>
+  <li>已有 <code>- id: remote-web-ui</code> 块 → 用新的替换；已有 <code>- id: connection</code> 块 → 保留原有条目，只把本机域名加进它的 <code>trustedHosts</code>。</li>
+  <li>保存 → 完全退出并重启 DSH → 浏览器访问 <code>https://&lt;ID&gt;.dsh-market.com/api/pair/status</code> 应返回 <code>{"ok":true,...}</code> → 点手机图标扫码 → 把根网址存书签。</li>
+</ol>
+<div class="callout warn"><strong>注意：</strong><code>一键配置.cmd</code> 会整体重写 <code>remote-web-ui</code> 配置块为推荐值。如果你曾给这个插件配过自己的 <code>tunnelToken</code> 等特殊设置，请先备份并改用手动配置合并。</div>
+
+<h2><span class="n">7</span>安全提醒与回退</h2>
+<ul>
+  <li>配对后的手机拥有对这台电脑上 DSH 的<strong>完整控制能力</strong>（改文件、执行命令、查看会话）。只在自己的手机上保存。</li>
+  <li>二维码和 <code>pair-accept</code> 配对链接是准入凭据，<strong>不要截图发群或给不可信的人</strong>。</li>
+  <li>不想用了：在电脑“远程访问”面板里停止 / 取消配对，或在插件设置关总开关。</li>
+  <li>想恢复原配置：双击 <code>一键恢复.cmd</code>（会先备份当前配置，再恢复最近一次备份），然后重启 DSH。备份目录：<code>%USERPROFILE%\.dsh\backups\remote-access-kit\</code>。</li>
+</ul>
+
+<h2><span class="n">8</span>这个包里有什么</h2>
+<div class="tree">
+DSH-remote-access-kit\<br>
+├─ <b>START-HERE.html</b> &nbsp;&nbsp;← 这份图文说明（双击浏览器打开）<br>
+├─ 使用说明.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← 文字版说明<br>
+├─ 先看我.txt &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← 最简 4 步<br>
+├─ <b>一键配置.cmd</b> &nbsp;&nbsp;&nbsp;← 主入口：读取本机域名并写配置<br>
+├─ 验证配置.cmd &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← 只读检查，公网返回 200 即通过<br>
+├─ 一键恢复.cmd &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← 恢复最近一次配置备份<br>
+├─ scripts\<br>
+│&nbsp;&nbsp; ├─ configure.ps1 &nbsp;&nbsp;← 一键配置实际脚本（可查看源码）<br>
+│&nbsp;&nbsp; ├─ verify.ps1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← 验证脚本<br>
+│&nbsp;&nbsp; └─ restore.ps1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← 恢复脚本<br>
+└─ templates\<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└─ cordis.patch.example.yml &nbsp;← 手动配置模板
+</div>
+<p class="small" style="margin-top:14px">本包不含任何人的账号、密钥、固定域名或配对 Cookie。适用 DSH Desktop 0.3.0-rc.3 / @linxin666/dsh-remote-web-ui 0.4.22；其他版本路径可能不同。该插件 README 已标注“弃用，后续由 @linxin666/dsh-remote-bridge 承接”，但本包所写的固定中继方案在制作时实测可用。</p>
+</main>
+<footer>
+  DSH 手机远程访问配置包 · 使用前请确认：电脑开机不睡眠、DSH 保持运行 · 本包不代表 DeepSeek 官方
+</footer>
+</div>
+</body>
+</html>

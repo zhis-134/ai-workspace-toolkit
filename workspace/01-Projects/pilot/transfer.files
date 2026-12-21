@@ -1,0 +1,13 @@
+capacity.py
+README.md
+AGENTS.md
+ARCHITECTURE.md
+docs/requirements/REQ-001.md
+docs/decisions/ADR-001.md
+docs/plans/TASK-002.md
+docs/bugs/BUG-001.md
+tests/test_capacity.py
+scripts/check.py
+.github/workflows/check.yml
+.gitignore
+.env.example

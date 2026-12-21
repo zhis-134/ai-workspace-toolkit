@@ -1,0 +1,15 @@
+{
+  "name": "memory-portrait",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio index.jsx",
+    "sample": "remotion render index.jsx Sample ../output/sample.mp4 --codec=h264 --concurrency=2",
+    "cover": "remotion still index.jsx Sample ../output/cover.png --frame=65"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  }
+}
